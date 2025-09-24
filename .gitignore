@@ -1,0 +1,48 @@
+# Generated CSV files - outputs from scripts
+census_population_transformed.csv
+sa2_population_2021_2024.csv
+sa2_growth_analysis_2021_2024.csv
+sal_population_2021.csv
+sa2_growth_summary_report.txt
+sa2_high_growth_areas.csv
+sa2_declining_areas.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
