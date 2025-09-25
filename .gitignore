@@ -7,6 +7,10 @@ sa2_growth_summary_report.txt
 sa2_high_growth_areas.csv
 sa2_declining_areas.csv
 
+# Large shape files (too big for GitHub)
+sa2-shape/
+sal-shape/
+
 # Python
 __pycache__/
 *.py[cod]
