@@ -200,6 +200,18 @@ def main():
         # Create mapping table
         mapping_table = create_mapping_table(sa2_gdf, sal_gdf)
 
+        # Check for SALs in original file that had no spatial intersection
+        sal_id_col = next((col for col in sal_gdf.columns if 'SAL' in col.upper() and ('CODE' in col.upper() or 'ID' in col.upper())), None)
+        mapping_sal_ids = set(mapping_table[sal_id_col]) if sal_id_col else set()
+        all_sal_ids = set(sal_gdf[sal_id_col]) if sal_id_col else set()
+        unmapped_sals = all_sal_ids - mapping_sal_ids
+
+        if unmapped_sals:
+            print(f"\n{len(unmapped_sals)} SALs had no spatial intersection with any SA2.")
+            print(f"Example SALs not matched: {list(unmapped_sals)[:5]}")
+        else:
+            print("All SALs intersected with at least one SA2.")
+
         if len(mapping_table) > 0:
             # Create 1-to-1 SAL to SA2 mapping (best match for each SAL)
             best_sal_matches = create_sal_to_sa2_best_match(mapping_table)
